@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f9fb;
+  --surface: #ffffff;
+  --surface-strong: #eef3f7;
+  --foreground: #061927;
+  --muted: #617181;
+  --border: #dfe7ee;
+  --primary: #082a45;
+  --primary-hover: #0c3c61;
+  --accent: #6eb8ed;
+  --accent-strong: #2d8fd5;
+  --success: #1f7a55;
+  --warning: #b26a00;
+  --danger: #b4233a;
+  --shadow: 0 18px 60px rgba(4, 28, 47, 0.08);
+}
+
+[data-theme="dark"] {
+  --background: #05121c;
+  --surface: #0b1d2a;
+  --surface-strong: #102838;
+  --foreground: #f3f8fb;
+  --muted: #9eb0be;
+  --border: #1e394a;
+  --primary: #8bcaef;
+  --primary-hover: #b5dcf5;
+  --accent: #72bce9;
+  --accent-strong: #9bd2f1;
+  --success: #6bd2a5;
+  --warning: #f5b85f;
+  --danger: #ff8294;
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.28);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  outline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+}
+
+::selection {
+  background: rgba(110, 184, 237, 0.35);
+}
+
+.container-shell {
+  width: min(100% - 2rem, 1360px);
+  margin-inline: auto;
+}
+
+.section-space {
+  padding-block: clamp(4.5rem, 8vw, 8rem);
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 76%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.card-shadow {
+  box-shadow: var(--shadow);
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(2, 18, 30, 0.88) 0%, rgba(2, 18, 30, 0.62) 38%, rgba(2, 18, 30, 0.06) 70%),
+    linear-gradient(0deg, rgba(2, 18, 30, 0.35) 0%, transparent 45%);
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.admin-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 35%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.theme-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-strong);
+}
+
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 75%, transparent), transparent);
+  animation: shimmer 1.4s infinite;
+  content: "";
+}
+
+@media (max-width: 768px) {
+  .container-shell {
+    width: min(100% - 1.25rem, 1440px);
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(0deg, rgba(2, 18, 30, 0.93) 0%, rgba(2, 18, 30, 0.56) 62%, rgba(2, 18, 30, 0.18) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
